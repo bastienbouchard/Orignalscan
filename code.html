@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activer OrignalScan Pro</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0A0A0A;
+      color: #F2EDE4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .logo svg { width: 52px; height: 52px; }
+    .logo-text { text-align: left; line-height: 1; }
+    .logo-text span:first-child {
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+      display: block;
+      color: #F2EDE4;
+    }
+    .logo-text span:last-child {
+      font-family: 'Oswald', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      display: block;
+      color: #E5820A;
+      line-height: 0.95;
+    }
+
+    .card {
+      background: #161616;
+      border: 1.5px solid #C87808;
+      border-radius: 12px;
+      padding: 32px 28px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #7A7060;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #C87808;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      background: #0F0F0F;
+      border: 1.5px solid #2A2A2A;
+      border-radius: 8px;
+      color: #F2EDE4;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color .2s;
+      margin-bottom: 18px;
+    }
+    input:focus { border-color: #C87808; }
+    input[name="code"] {
+      font-family: monospace;
+      font-size: 16px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    input::placeholder { color: #3A3A3A; }
+
+    button {
+      width: 100%;
+      background: #E5820A;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      padding: 14px;
+      cursor: pointer;
+      transition: background .2s, opacity .2s;
+      margin-top: 4px;
+    }
+    button:hover { background: #C87808; }
+    button:disabled { opacity: .5; cursor: default; }
+
+    .msg {
+      display: none;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 20px;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .msg.success {
+      display: block;
+      background: rgba(76,175,80,.12);
+      border: 1px solid rgba(76,175,80,.4);
+      color: #81C784;
+    }
+    .msg.error {
+      display: block;
+      background: rgba(229,82,10,.1);
+      border: 1px solid rgba(229,82,10,.35);
+      color: #E5820A;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #4A4A4A;
+      text-align: center;
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+    .hint a { color: #7A6040; }
+  </style>
+</head>
+<body>
+
+  <!-- Logo OrignalScan -->
+  <div class="logo">
+    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="30" cy="30" r="23" stroke="#E5820A" stroke-width="2.5"/>
+      <line x1="30" y1="7" x2="30" y2="53" stroke="#E5820A" stroke-width="1.5"/>
+      <line x1="7" y1="30" x2="53" y2="30" stroke="#E5820A" stroke-width="1.5"/>
+      <circle cx="30" cy="30" r="9" stroke="#E5820A" stroke-width="1.5"/>
+      <line x1="30" y1="7"  x2="30" y2="14" stroke="#E5820A" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="30" y1="46" x2="30" y2="53" stroke="#E5820A" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="7"  y1="30" x2="14" y2="30" stroke="#E5820A" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="46" y1="30" x2="53" y2="30" stroke="#E5820A" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M26 7 L24 3 L22 1 M24 3 L22 5" stroke="#E5820A" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M34 7 L36 3 L38 1 M36 3 L38 5" stroke="#E5820A" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div class="logo-text">
+      <span>Orignal</span>
+      <span>SCAN</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h1>Activer votre code cadeau</h1>
+    <p class="subtitle">Version PRO à vie — déverrouillez toutes les fonctionnalités</p>
+
+    <form id="form" novalidate>
+      <label for="code">Votre code d'activation</label>
+      <input id="code" name="code" type="text"
+             placeholder="TRH2027-XXXX-XXXX"
+             autocomplete="off" autocorrect="off" spellcheck="false" required>
+
+      <label for="email">Courriel de votre compte OrignalScan</label>
+      <input id="email" name="email" type="email"
+             placeholder="votre@courriel.com"
+             autocomplete="email" required>
+
+      <button type="submit" id="btn">Activer Pro →</button>
+    </form>
+
+    <div class="msg" id="msg"></div>
+
+    <p class="hint">
+      Pas encore de compte ? Téléchargez l'app et créez-en un d'abord.<br>
+      <a href="mailto:developpementbb@gmail.com">developpementbb@gmail.com</a>
+    </p>
+  </div>
+
+  <script>
+    // URL de la Cloud Function Firebase
+    const FUNCTION_URL = 'https://northamerica-northeast1-moosesense-a84cf.cloudfunctions.net/activate_gift_code';
+
+    const form = document.getElementById('form');
+    const btn  = document.getElementById('btn');
+    const msg  = document.getElementById('msg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code  = document.getElementById('code').value.trim().toUpperCase();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+
+      if (!code || !email) {
+        showMsg('error', 'Veuillez remplir les deux champs.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Activation en cours…';
+      msg.className = 'msg';
+      msg.style.display = 'none';
+
+      try {
+        const res = await fetch(FUNCTION_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code, email }),
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          showMsg('success', '🎉 ' + data.message + '\n\nOuvrez l\'app OrignalScan et reconnectez-vous pour profiter de Pro !');
+          form.reset();
+        } else {
+          showMsg('error', data.error || 'Une erreur est survenue.');
+        }
+      } catch (err) {
+        showMsg('error', 'Impossible de joindre le serveur. Vérifiez votre connexion.');
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Activer Pro →';
+    });
+
+    function showMsg(type, text) {
+      msg.className = 'msg ' + type;
+      msg.style.display = 'block';
+      msg.textContent = text;
+    }
+  </script>
+</body>
+</html>
