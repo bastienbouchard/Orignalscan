@@ -61,7 +61,7 @@ src="https://www.facebook.com/tr?id=1316281450687932&ev=PageView&noscript=1"/></
 
 
 <main>
-  <section class="hero-parallax">
+  <section class="hero-parallax" style="position:relative; overflow:hidden;">
     <div class="hero-parallax-content">
       <h1>Votre succès de chasse<br>commence ici</h1>
       <div class="hero-cta">
@@ -78,22 +78,15 @@ src="https://www.facebook.com/tr?id=1316281450687932&ev=PageView&noscript=1"/></
         Version Pro à <strong style="color:#ffb347;">39,99 $ CAD</strong> — paiement unique, aucun abonnement. Pour toujours.
       </p>
     </div>
-  </section>
-
-  <section style="background: linear-gradient(135deg, #1a0a00 0%, #2d1200 50%, #1a0a00 100%); border-top: 2px solid #c0392b; border-bottom: 2px solid #c0392b; padding: 36px 20px; text-align: center;">
-    <p style="font-size: clamp(1rem, 4vw, 1.3rem); color: #fff; margin-bottom: 6px;">🎁 Besoin d'une idée cadeau de Noël pour un parent, un ami, un conjoint chasseur/chasseuse ?</p>
-    <p style="font-size: clamp(0.95rem, 3.5vw, 1.15rem); color: #ffb347; font-weight: 700; margin-bottom: 20px;">🌲 Offrez-lui l'application Orignal Scan version PRO à VIE, sans aucun abonnement !</p>
-    <a href="https://buy.stripe.com/dRm5kD81H0Px43wc3B83C03" target="_blank" rel="noopener" style="display:inline-block; margin-bottom: 24px;">
-      <img src="data/certificat-cadeau.png" alt="Certificat cadeau Orignal Scan version PRO" style="max-width: min(420px, 90vw); width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.6); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+    <a href="https://buy.stripe.com/dRm5kD81H0Px43wc3B83C03" target="_blank" rel="noopener"
+       style="position:absolute; bottom:-18px; right:12px; display:block;
+              width:clamp(130px, 26vw, 210px); transform:rotate(-13deg); z-index:10;
+              transition:transform 0.25s; filter:drop-shadow(0 8px 28px rgba(0,0,0,0.75));"
+       onmouseover="this.style.transform='rotate(-13deg) scale(1.08)'"
+       onmouseout="this.style.transform='rotate(-13deg)'">
+      <img src="data/certificat-cadeau.png" alt="Certificat cadeau Orignal Scan PRO"
+           style="width:100%; display:block; border-radius:8px;">
     </a>
-    <ol style="list-style: none; padding: 0; margin: 0 auto 24px; max-width: 420px; text-align: left; color: #fff; font-size: clamp(0.88rem, 3vw, 1rem); line-height: 2;">
-      <li>1 — Vous achetez la version PRO à 39,99 $ tx incluses</li>
-      <li>2 — Recevez un courriel avec le CODE d'activation</li>
-      <li>3 — Offrez ce code à votre chasseur préféré 🫎</li>
-      <li>4 — Le chasseur installe l'application et active toutes ses fonctionnalités !</li>
-    </ol>
-    <p style="color: #ffb347; font-weight: 700; margin-bottom: 12px;">👇 Cliquez sur le certificat ou sur le bouton ci-dessous ⬇️</p>
-    <a href="https://buy.stripe.com/dRm5kD81H0Px43wc3B83C03" target="_blank" rel="noopener" class="btn-primary" style="font-size: clamp(0.9rem, 3.5vw, 1.05rem);">🎁 Acheter le certificat cadeau – 39,99 $</a>
   </section>
 
   <section class="screenshots-top">
