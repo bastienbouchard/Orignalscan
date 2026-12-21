@@ -5,6 +5,15 @@
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJLQPYMM6G"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DJLQPYMM6G");</script>
+  <script>
+    (function(){
+      if(!/[?&]qr=/.test(location.search))return;
+      var ua=navigator.userAgent||'';
+      var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+      var dest=ios?'https://apps.apple.com/ca/app/orignalscan/id6770721658?l=fr-CA':/Android/i.test(ua)?'https://play.google.com/store/apps/details?id=com.bastienbouchard.ecomap':null;
+      if(dest)setTimeout(function(){location.replace(dest);},300);
+    })();
+  </script>
   <title>Téléchargement – Orignal Scan</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="data/favicon-bw.png">
@@ -60,7 +69,7 @@ src="https://www.facebook.com/tr?id=1316281450687932&ev=PageView&noscript=1"/></
   <section style="border-top:none;">
     <h2 class="section-title">Télécharger Orignal Scan</h2>
     <p class="section-subtitle">
-      Orignal Scan est disponible sur l'App Store. Téléchargez-le maintenant et commencez à planifier votre saison de chasse.
+      Orignal Scan est disponible sur l'App Store et Google Play. Téléchargez-le maintenant et commencez à planifier votre saison de chasse.
     </p>
     <div class="cta-group" style="justify-content:center; width:100%; margin:0 auto;">
       <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
