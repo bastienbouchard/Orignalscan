@@ -149,6 +149,7 @@
       line-height: 1.6;
     }
     .hint a { color: #7A6040; }
+    .aide { margin: -4px 0 10px; font-size: 12px; color: #7A7A7A; line-height: 1.4; }
   </style>
 <!-- Meta Pixel -->
 <script>
@@ -192,11 +193,13 @@ src="https://www.facebook.com/tr?id=1316281450687932&ev=PageView&noscript=1"/></
 
     <form id="form" novalidate>
       <label for="code">Votre code d'activation</label>
+      <p class="aide">Écrivez-le exactement comme sur votre certificat, en respectant les tirets.</p>
       <input id="code" name="code" type="text"
-             placeholder="TRH2027-XXXX-XXXX"
+             placeholder=""
              autocomplete="off" autocorrect="off" spellcheck="false" required>
 
       <label for="email">Courriel de votre compte OrignalScan</label>
+      <p class="aide">Le même courriel que celui utilisé pour vous connecter dans l'app.</p>
       <input id="email" name="email" type="email"
              placeholder="votre@courriel.com"
              autocomplete="email" required>
@@ -207,7 +210,8 @@ src="https://www.facebook.com/tr?id=1316281450687932&ev=PageView&noscript=1"/></
     <div class="msg" id="msg"></div>
 
     <p class="hint">
-      Pas encore de compte ? Téléchargez l'app et créez-en un d'abord.<br>
+      Pas encore de compte ? <a href="telechargement.html">Téléchargez l'app</a> et créez-en un d'abord.<br>
+      Besoin d'aide ? 
       <a href="mailto:developpementbb@gmail.com">developpementbb@gmail.com</a>
     </p>
   </div>
@@ -222,7 +226,8 @@ src="https://www.facebook.com/tr?id=1316281450687932&ev=PageView&noscript=1"/></
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const code  = document.getElementById('code').value.trim().toUpperCase();
+      const code  = document.getElementById('code').value.replace(/\s+/g, '').toUpperCase()
+        .replace(/^0S-/, 'OS-').replace(/^0RIGNAL-/, 'ORIGNAL-');
       const email = document.getElementById('email').value.trim().toLowerCase();
 
       if (!code || !email) {
@@ -244,7 +249,7 @@ src="https://www.facebook.com/tr?id=1316281450687932&ev=PageView&noscript=1"/></
         const data = await res.json();
 
         if (res.ok && data.success) {
-          showMsg('success', '🎉 ' + data.message + '\n\nOuvrez l\'app OrignalScan et reconnectez-vous pour profiter de Pro !');
+          showMsg('success', 'OrignalScan Pro est activé.\n\nFermez complètement l\'app OrignalScan, puis rouvrez-la pour profiter de Pro.');
           form.reset();
         } else {
           showMsg('error', data.error || 'Une erreur est survenue.');
@@ -256,6 +261,9 @@ src="https://www.facebook.com/tr?id=1316281450687932&ev=PageView&noscript=1"/></
       btn.disabled = false;
       btn.textContent = 'Activer Pro →';
     });
+
+    const codeUrl = new URLSearchParams(location.search).get('code');
+    if (codeUrl) document.getElementById('code').value = codeUrl.toUpperCase();
 
     function showMsg(type, text) {
       msg.className = 'msg ' + type;
